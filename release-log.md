@@ -10,6 +10,7 @@ Commit gắn tag v0.1: (điền sau khi commit bước deploy và gắn tag `v0.
 |---|---|---|---|---|
 | Khởi tạo | Tạo `AGENTS.md`, spec `docs/specs/expense-tracker.md`, plan `docs/plans/expense-tracker-plan.md`, `package.json`, `.gitignore` | Kiểm tra cấu trúc thư mục và nội dung spec/plan có đủ tiêu chí nghiệm thu và mục "cách kiểm" | Đạt | Không |
 | Task 1 | Tạo tầng dữ liệu SQLite (`src/db.js`) có tự seed 4 khoản chi mẫu, CRUD và validate dữ liệu | Chạy `npm test` (6/6 test trong `tests/db.test.js`, gồm test ghi tệp SQLite thật và mở lại) | Đạt | Không |
+| Task 2 | Xây dựng HTTP REST API (`src/server.js`) cho `/api/health`, `GET/POST /api/expenses`, `DELETE /api/expenses/:id` | Chạy `npm test` (10/10 test DB + API integration test gọi HTTP thật) | Đạt | Không |
 
 ## Tiêu chí nghiệm thu của spec
 
