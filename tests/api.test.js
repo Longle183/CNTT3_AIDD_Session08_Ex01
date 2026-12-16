@@ -20,6 +20,23 @@ describe('Expense Tracker HTTP API', () => {
     await app.close();
   });
 
+  it('GET / serves the web UI and static assets', async () => {
+    const htmlRes = await fetch(`${baseUrl}/`);
+    assert.equal(htmlRes.status, 200);
+    assert.match(htmlRes.headers.get('content-type') || '', /text\/html/);
+    const html = await htmlRes.text();
+    assert.match(html, /Sổ Chi Tiêu Nhanh/);
+    assert.match(html, /Lưu ý bản 0\.1/);
+
+    const cssRes = await fetch(`${baseUrl}/styles.css`);
+    assert.equal(cssRes.status, 200);
+    assert.match(cssRes.headers.get('content-type') || '', /text\/css/);
+
+    const jsRes = await fetch(`${baseUrl}/app.js`);
+    assert.equal(jsRes.status, 200);
+    assert.match(jsRes.headers.get('content-type') || '', /javascript/);
+  });
+
   it('GET /api/health returns ok: true', async () => {
     const res = await fetch(`${baseUrl}/api/health`);
     assert.equal(res.status, 200);

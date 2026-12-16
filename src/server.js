@@ -1,3 +1,4 @@
+const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
 const { URL } = require('node:url');
@@ -5,6 +6,49 @@ const { URL } = require('node:url');
 const { createExpenseStore, ValidationError } = require('./db');
 
 const MAX_BODY_BYTES = 1024 * 64;
+
+const CONTENT_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+};
+
+function resolvePublicDir(customDir) {
+  if (customDir) {
+    return customDir;
+  }
+  const distDir = path.join(process.cwd(), 'dist', 'public');
+  if (fs.existsSync(distDir)) {
+    return distDir;
+  }
+  return path.join(__dirname, 'public');
+}
+
+function serveStaticFile(res, publicDir, pathname) {
+  const relativePath = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+  const resolvedRoot = path.resolve(publicDir);
+  const targetPath = path.resolve(resolvedRoot, relativePath);
+
+  if (!targetPath.startsWith(resolvedRoot + path.sep) && targetPath !== resolvedRoot) {
+    return false;
+  }
+  if (!fs.existsSync(targetPath) || !fs.statSync(targetPath).isFile()) {
+    return false;
+  }
+
+  const ext = path.extname(targetPath).toLowerCase();
+  const contentType = CONTENT_TYPES[ext] || 'application/octet-stream';
+  const content = fs.readFileSync(targetPath);
+  res.writeHead(200, {
+    'Content-Type': contentType,
+    'Content-Length': content.length,
+  });
+  res.end(content);
+  return true;
+}
 
 function sendJson(res, statusCode, payload) {
   const body = JSON.stringify(payload);
@@ -49,6 +93,7 @@ function readJsonBody(req) {
 
 function createAppServer(options = {}) {
   const dbPath = options.dbPath || process.env.DB_PATH || path.join(process.cwd(), 'data', 'app.sqlite');
+  const publicDir = resolvePublicDir(options.publicDir);
   const store = createExpenseStore(dbPath);
 
   const server = http.createServer(async (req, res) => {
@@ -79,6 +124,12 @@ function createAppServer(options = {}) {
           return sendJson(res, 404, { error: 'Không tìm thấy khoản chi cần xóa.' });
         }
         return sendJson(res, 200, { deleted: true });
+      }
+
+      if (req.method === 'GET' && !pathname.startsWith('/api/')) {
+        if (serveStaticFile(res, publicDir, pathname)) {
+          return;
+        }
       }
 
       return sendJson(res, 404, { error: 'Không tìm thấy đường dẫn yêu cầu.' });

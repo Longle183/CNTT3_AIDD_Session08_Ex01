@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sổ Chi Tiêu Nhanh — v0.1</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>Sổ Chi Tiêu Nhanh</h1>
+        <p class="subtitle">Ghi chép, lọc và theo dõi chi tiêu hằng ngày (v0.1)</p>
+      </div>
+    </header>
+
+    <section class="notice-banner" role="note" aria-label="Lưu ý dữ liệu bản thử nghiệm">
+      <strong>Lưu ý bản 0.1:</strong> Ứng dụng lưu dữ liệu bằng SQLite. Trên gói hosting miễn phí,
+      khi dịch vụ nghỉ (~15 phút không truy cập) hoặc khởi động lại, dữ liệu mới thêm sẽ quay về
+      4 khoản chi mẫu ban đầu.
+    </section>
+
+    <section class="summary-grid" aria-label="Tổng quan chi tiêu">
+      <div class="summary-card primary">
+        <span class="summary-label" id="summary-scope">Tổng chi tiêu (Tất cả)</span>
+        <strong class="summary-value" id="total-amount">0 ₫</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Số khoản chi</span>
+        <strong class="summary-value" id="expense-count">0</strong>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="form-heading">
+      <h2 id="form-heading">Thêm khoản chi mới</h2>
+      <form id="expense-form" novalidate>
+        <div class="form-group">
+          <label for="title-input">Tên khoản chi</label>
+          <input
+            id="title-input"
+            name="title"
+            type="text"
+            maxlength="120"
+            placeholder="Ví dụ: Cơm trưa, Gửi xe..."
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="amount-input">Số tiền (VND)</label>
+            <input
+              id="amount-input"
+              name="amount"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              step="1000"
+              placeholder="Ví dụ: 35000"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="category-input">Danh mục</label>
+            <select id="category-input" name="category">
+              <option value="Ăn uống">Ăn uống</option>
+              <option value="Di chuyển">Di chuyển</option>
+              <option value="Học tập">Học tập</option>
+              <option value="Khác">Khác</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+
+        <button type="submit" id="submit-btn" class="btn-primary">
+          + Thêm khoản chi
+        </button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="list-heading">
+      <div class="list-header">
+        <h2 id="list-heading">Danh sách khoản chi</h2>
+        <div class="filter-group">
+          <label for="category-filter" class="sr-only">Lọc theo danh mục</label>
+          <select id="category-filter" aria-label="Lọc theo danh mục">
+            <option value="Tất cả">Tất cả danh mục</option>
+            <option value="Ăn uống">Ăn uống</option>
+            <option value="Di chuyển">Di chuyển</option>
+            <option value="Học tập">Học tập</option>
+            <option value="Khác">Khác</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="list-status" class="status-text" hidden></p>
+      <ul id="expense-list" class="expense-list" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
