@@ -1,0 +1,31 @@
+# Nhật ký bản 0.1
+
+Link chạy: (chưa đưa lên mạng — điền sau khi deploy lên Render)
+Dịch vụ dùng: Render Web Service (gói Free, dự kiến)
+Commit gắn tag v0.1: (điền sau khi commit bước deploy và gắn tag `v0.1`)
+
+## Từng task trong plan
+
+| Task | Lời giao (tóm tắt) | Bạn kiểm bằng cách | Kết quả | Chỗ agent làm lệch |
+|---|---|---|---|---|
+| Khởi tạo | Tạo `AGENTS.md`, spec `docs/specs/expense-tracker.md`, plan `docs/plans/expense-tracker-plan.md`, `package.json`, `.gitignore` | Kiểm tra cấu trúc thư mục và nội dung spec/plan có đủ tiêu chí nghiệm thu và mục "cách kiểm" | Đạt | Không |
+
+## Tiêu chí nghiệm thu của spec
+
+| Tiêu chí | Ở máy | Trên mạng |
+|---|---|---|
+| TC1 (Chính): Mở trang chủ thấy tổng chi tiêu, 4 khoản chi mẫu từ SQLite và thông báo giới hạn dữ liệu | Chưa kiểm | Chưa kiểm |
+| TC2 (Chính): Thêm khoản chi mới → hiện ngay đầu danh sách, tổng chi cập nhật, F5 vẫn còn | Chưa kiểm | Chưa kiểm |
+| TC3: Để trống tên hoặc số tiền <= 0 → hiện lỗi rõ ràng, không tạo bản ghi rác | Chưa kiểm | Chưa kiểm |
+| TC4: Lọc theo danh mục → danh sách và tổng chi chỉ tính danh mục đã chọn | Chưa kiểm | Chưa kiểm |
+| TC5: Xóa khoản chi → biến mất khỏi danh sách, tổng chi giảm đúng, F5 không quay lại | Chưa kiểm | Chưa kiểm |
+| TC6: Mở ở kích thước điện thoại (~375px) không tràn ngang, nút bấm dễ thao tác | Chưa kiểm | Chưa kiểm |
+
+## Cách quay lại bản trước
+
+(Sẽ cập nhật chi tiết khớp với `docs/deploy.md` ở Bước 3)
+
+## Giới hạn người dùng thử cần biết
+
+- Bản 0.1 chạy trên gói miễn phí (như Render Free): dịch vụ sẽ ngủ sau khoảng 15 phút không có truy cập và mất khoảng 1 phút để khởi động lại.
+- Tệp cơ sở dữ liệu SQLite không được lưu bền vững trên đĩa ở gói miễn phí: khi dịch vụ ngủ, khởi động lại hoặc deploy lại, dữ liệu mới thêm sẽ mất và ứng dụng tự quay về 4 khoản chi mẫu ban đầu.
