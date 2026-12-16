@@ -12,6 +12,7 @@ Commit gắn tag v0.1: (điền sau khi commit bước deploy và gắn tag `v0.
 | Task 1 | Tạo tầng dữ liệu SQLite (`src/db.js`) có tự seed 4 khoản chi mẫu, CRUD và validate dữ liệu | Chạy `npm test` (6/6 test trong `tests/db.test.js`, gồm test ghi tệp SQLite thật và mở lại) | Đạt | Không |
 | Task 2 | Xây dựng HTTP REST API (`src/server.js`) cho `/api/health`, `GET/POST /api/expenses`, `DELETE /api/expenses/:id` | Chạy `npm test` (10/10 test DB + API integration test gọi HTTP thật) | Đạt | Không |
 | Task 3 | Xây dựng giao diện web mobile-first (`src/public/`) kèm banner lưu ý dữ liệu SQLite, tổng chi, form thêm có báo lỗi, lọc danh mục, nút xóa và phục vụ file tĩnh từ `src/server.js` | Chạy `npm test` (11/11 test gồm kiểm tra `GET /`, `/styles.css`, `/app.js`) | Đạt | Không |
+| Bước 3 (Deploy prep) | Chuẩn bị bản chạy thật theo `prompt-deploy.txt`: thêm `scripts/build.js`, viết `docs/deploy.md`, chạy thử `npm run build` rồi `npm start` với biến `PORT` (chưa commit, chưa đưa lên mạng) | Chạy `npm run build`, `npm test`, và khởi động thật `PORT=4100 npm start` gọi thử `/`, `/api/health`, `/api/expenses` | Đạt | Không |
 
 ## Tiêu chí nghiệm thu của spec
 
@@ -26,7 +27,8 @@ Commit gắn tag v0.1: (điền sau khi commit bước deploy và gắn tag `v0.
 
 ## Cách quay lại bản trước
 
-(Sẽ cập nhật chi tiết khớp với `docs/deploy.md` ở Bước 3)
+1. **Trên Render Dashboard:** Vào tab **Deploys/Events** của Web Service → chọn bản deploy ổn định trước đó → bấm **Rollback to this deploy**.
+2. **Bằng Git:** Chạy `git revert <ma-commit-loi>` rồi `git push origin main` để Render tự build lại bản ổn định (hoặc kiểm tra lại đúng bản 0.1 bằng `git checkout v0.1`). Chi tiết xem trong `docs/deploy.md`.
 
 ## Giới hạn người dùng thử cần biết
 
